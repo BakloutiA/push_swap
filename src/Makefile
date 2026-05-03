@@ -1,33 +1,29 @@
-NAME        = push_swap
-CC          = cc
-CFLAGS      = -Wall -Wextra -Werror -Iinclude
+NAME = push_swap
+CC = cc
+CFLAGS = -Wall -Wextra -Werror -Iinclude
+LIBFT = libft/libft.a
 
-SRC_DIR     = src/
-OBJ_DIR     = obj/
+# List all your source files here
+SRCS = src/main.c src/parsing.c src/operations_swap_push.c src/operations_rotate.c \
+       src/sort_small.c src/sort_big.c src/utils.c
+OBJS = $(SRCS:.c=.o)
 
-SRCS        = main.c \
-              parsing.c \
-              utils.c \
-              operations_swap_push.c \
-              operations_rotate.c \
-              sort_small.c \
-              sort_big.c
+all: $(LIBFT) $(NAME)
 
-OBJ         = $(addprefix $(OBJ_DIR), $(SRCS:.c=.o))
+# Compile libft
+$(LIBFT):
+	make -C libft
 
-all: $(NAME)
-
-$(NAME): $(OBJ)
-	$(CC) $(CFLAGS) $(OBJ) -o $(NAME)
-
-$(OBJ_DIR)%.o: $(SRC_DIR)%.c
-	@mkdir -p $(OBJ_DIR)
-	$(CC) $(CFLAGS) -c $< -o $@
+# Link everything together
+$(NAME): $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -o $(NAME)
 
 clean:
-	rm -rf $(OBJ_DIR)
+	make clean -C libft
+	rm -f $(OBJS)
 
 fclean: clean
+	make fclean -C libft
 	rm -f $(NAME)
 
 re: fclean all
