@@ -1,4 +1,4 @@
-*This project has been created as part of the 42 curriculum by Ayman Baklouti (BakloutiA).*
+*This project has been created as part of the 42 curriculum by abaklout.*
 
 ## Description
 
@@ -87,6 +87,15 @@ python3 -c "import random; n=random.sample(range(-500,500),100); print(' '.join(
 # Test with 500 random numbers
 python3 -c "import random; n=random.sample(range(-500,500),500); print(' '.join(map(str,n)))" | xargs ./push_swap | wc -l
 ```
+
+### Automated check
+
+```bash
+python3 tests/check.py ./push_swap
+```
+
+Runs random inputs of 3, 5, 100 and 500 numbers, checks that the result is sorted
+and prints the worst move count for each size.
 
 ### Verifying correctness with the official checker
 
