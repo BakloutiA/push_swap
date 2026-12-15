@@ -67,17 +67,32 @@ bool	is_sorted(t_node *stack)
 	return (true);
 }
 
-void	add_node_back(t_node **stack, int value)
+bool	has_duplicates(t_node *stack)
+{
+	t_node	*current;
+
+	while (stack)
+	{
+		current = stack->next;
+		while (current)
+		{
+			if (current->value == stack->value)
+				return (true);
+			current = current->next;
+		}
+		stack = stack->next;
+	}
+	return (false);
+}
+
+int	add_node_back(t_node **stack, int value)
 {
 	t_node	*new;
 	t_node	*last;
 
 	new = malloc(sizeof(t_node));
 	if (!new)
-	{
-		free_stack(stack);
-		return ;
-	}
+		return (0);
 	new->value = value;
 	new->index = 0;
 	new->current_pos = 0;
@@ -90,23 +105,12 @@ void	add_node_back(t_node **stack, int value)
 	if (!*stack)
 	{
 		*stack = new;
-		return ;
+		return (1);
 	}
 	last = find_last_node(*stack);
 	last->next = new;
 	new->prev = last;
-}
-
-int	ft_strlen(char *str)
-{
-	int	i;
-
-	i = 0;
-	if (!str)
-		return (0);
-	while (str[i])
-		i++;
-	return (i);
+	return (1);
 }
 
 int	ft_strlcpy(char *dst, char *src, int size)
